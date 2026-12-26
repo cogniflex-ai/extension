@@ -2,15 +2,9 @@
 
 [![Release](https://img.shields.io/github/v/release/cogniflex-ai/extension)](https://github.com/cogniflex-ai/extension/releases/latest)
 [![License](https://img.shields.io/github/license/cogniflex-ai/extension)](LICENSE)
-![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
 ![Chrome MV3](https://img.shields.io/badge/Chrome-MV3-4285F4?logo=googlechrome&logoColor=white)
-[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-cogniflex-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/cogniflex)
 
-The main way to use Cogniflex: a Chrome extension that finds likely AI-generated content on the pages you open. Download a ready build from [releases](https://github.com/cogniflex-ai/extension/releases/latest) or see the [service repository](https://github.com/cogniflex-ai/service) to self-host the backend.
-
-Part of [Cogniflex](https://github.com/cogniflex-ai/website) | [Backend service](https://github.com/cogniflex-ai/service) | [Training](https://github.com/cogniflex-ai/training) | [Models](https://huggingface.co/cogniflex)
+A Chrome extension that finds and analyses AI-generated content on the pages you open in real-time. 
 
 ## Installation
 
@@ -20,11 +14,15 @@ Part of [Cogniflex](https://github.com/cogniflex-ai/website) | [Backend service]
 
 ## What it does
 
-**On the page.** With detection switched on in the popup, the extension picks up text blocks longer than the configured minimum and images, sends them for analysis and outlines them by verdict. Hover over an outlined element to see the confidence. New content is picked up as the page changes.
+### On the page
 
-**In the popup.** Paste text or drop an image to analyze it on its own.
+With detection switched on in the popup, the extension picks up text blocks longer than the configured minimum 
+and images, sends them for analysis and outlines them by verdict. Hover over an outlined element to see the 
+confidence. New content is picked up as the page changes.
 
-Videos are not supported yet and are never uploaded.
+### In the popup
+
+Paste text or drop an image to analyze it on its own.
 
 ## Settings
 
