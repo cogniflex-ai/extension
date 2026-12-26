@@ -9,7 +9,7 @@ export const Footer = () => {
         {t.footer.about}
       </a>
       <a
-        href="https://github.com/duckysmacky/cogniflex"
+        href="https://github.com/cogniflex-ai/extension"
         target="_blank"
         className="text-2xs text-gray"
       >

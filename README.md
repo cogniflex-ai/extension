@@ -1,6 +1,6 @@
 # Cogniflex browser extension
 
-The main way to use Cogniflex: a Chrome extension that finds likely AI-generated content on the pages you open. To install a ready build, see [Install](../README.md#install) in the main README.
+The main way to use Cogniflex: a Chrome extension that finds likely AI-generated content on the pages you open. Download a ready build from [releases](https://github.com/cogniflex-ai/extension/releases/latest) or see the [service repository](https://github.com/cogniflex-ai/service) to self-host the backend.
 
 ## What it does
 
@@ -33,12 +33,11 @@ Content goes only to the server from the settings. Nothing is analyzed on the pa
 You need Node 24 and yarn 1.
 
 ```bash
-cd extension
 yarn install
 yarn start        # development build with live reload
 ```
 
-Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and select `extension/dist`.
+Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and select `dist/`.
 
 ```bash
 yarn build        # production build in dist/ and a zip in release/
@@ -47,5 +46,5 @@ yarn format:check
 yarn ts:check
 ```
 
-To build with another default server, set `VITE_API_BASE_URL` in the root `.env`.
+To build with another default server, set `VITE_API_BASE_URL` in `.env` (template: `.env.example`).
 

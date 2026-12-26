@@ -1,0 +1,74 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write
+
+jobs:
+  validate-tag:
+    name: Validate release tag
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Tag must point to current origin/master
+        run: |
+          set -euo pipefail
+          git fetch origin master:refs/remotes/origin/master --tags --force
+          tag_commit="$(git rev-list -n 1 "${GITHUB_REF_NAME}")"
+          master_commit="$(git rev-parse origin/master)"
+          if [[ "${tag_commit}" != "${master_commit}" ]]; then
+            echo "Tag '${GITHUB_REF_NAME}' must point to the current origin/master commit" >&2
+            exit 1
+          fi
+
+  draft-release:
+    name: Create draft release
+    needs: [validate-tag]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - id: version
+        run: echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: yarn
+          cache-dependency-path: yarn.lock
+      - name: Check and build extension
+        run: |
+          yarn install --frozen-lockfile
+          yarn lint
+          yarn format:check
+          yarn ts:check
+          yarn build
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          cat > release-notes.md <<EOF
+          # Release notes
+
+          <!-- TODO: summarize what changed in this release -->
+
+          ## Changelog
+
+          <!-- TODO: fill the changelog -->
+
+          ## Installation
+
+          Download \`cogniflex-extension-${VERSION}.zip\` from the assets below, unpack it, and load it as an unpacked extension in \`chrome://extensions\`.
+          EOF
+
+          gh release create "v${VERSION}" \
+            "release/cogniflex-extension-${VERSION}.zip" \
+            --title "v${VERSION} - Release" \
+            --notes-file release-notes.md \
+            --draft \
+            --verify-tag

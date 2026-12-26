@@ -1,12 +1,11 @@
-# extension/AGENTS.md
+# AGENTS.md
 
 Chrome extension (Manifest V3), the main Cogniflex client: highlights likely AI-generated text and
-images on any page and offers manual analysis in the popup. Read the root `AGENTS.md` first.
+images on any page and offers manual analysis in the popup. `CLAUDE.md` is a symlink to this file.
 
 ## Commands
 
 ```bash
-cd extension
 nvm use                 # Node 24
 yarn install            # yarn v1 only, never npm/pnpm
 yarn start              # dev build with HMR; load dist/ as an unpacked extension
@@ -16,8 +15,9 @@ yarn format             # yarn format:check to verify only
 yarn ts:check           # type check only; yarn build does not check types
 ```
 
-- Env is read from the repo root. `VITE_API_BASE_URL` sets the default server at build time. Everything
-  with the `VITE_` prefix is bundled and public - never put secrets there.
+- Env is read from `.env` at the repo root (template: `.env.example`). `VITE_API_BASE_URL` sets the
+  default server at build time. Everything with the `VITE_` prefix is bundled and public - never put
+  secrets there.
 
 ## Layout
 
@@ -52,4 +52,11 @@ New files are `kebab-case`; import through the `@/` alias and folder `index.ts` 
 ## Checks before pushing
 
 `yarn lint && yarn format:check && yarn ts:check && yarn build` must pass. Load `dist/` in Chrome and
-check the popup and an affected page.
+check the popup and an affected page. Compare the diff with `REVIEW.md`.
+
+## Git workflow
+
+Never commit to `master` or `dev` directly. Branch from fresh `dev` as
+`<prefix>/<short-kebab-description>` (`feature/`, `fix/`, `refactor/`, `chore/`, `docs/`) and open a
+PR into `dev`. Keep commits small, imperative, capitalized, <= 50 chars. Never commit secrets,
+`.env`, or build output, and never log analyzed content.

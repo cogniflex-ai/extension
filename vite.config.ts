@@ -9,7 +9,6 @@ import pkg from './package.json' with { type: 'json' };
 
 // https://vite.dev/config/
 export default defineConfig({
-  envDir: '..',
   plugins: [
     react(),
     babel({ presets: [reactCompilerPreset()] }),
