@@ -1,6 +1,22 @@
 # Cogniflex browser extension
 
+[![Release](https://img.shields.io/github/v/release/cogniflex-ai/extension)](https://github.com/cogniflex-ai/extension/releases/latest)
+[![License](https://img.shields.io/github/license/cogniflex-ai/extension)](LICENSE)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
+![Chrome MV3](https://img.shields.io/badge/Chrome-MV3-4285F4?logo=googlechrome&logoColor=white)
+[![Hugging Face](https://img.shields.io/badge/Hugging%20Face-cogniflex-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/cogniflex)
+
 The main way to use Cogniflex: a Chrome extension that finds likely AI-generated content on the pages you open. Download a ready build from [releases](https://github.com/cogniflex-ai/extension/releases/latest) or see the [service repository](https://github.com/cogniflex-ai/service) to self-host the backend.
+
+Part of [Cogniflex](https://github.com/cogniflex-ai/website) | [Backend service](https://github.com/cogniflex-ai/service) | [Training](https://github.com/cogniflex-ai/training) | [Models](https://huggingface.co/cogniflex)
+
+## Installation
+
+1. Download the latest archive from [releases](https://github.com/cogniflex-ai/extension/releases/latest).
+2. Unpack it to a local folder.
+3. Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked**, and select the unpacked folder.
 
 ## What it does
 
